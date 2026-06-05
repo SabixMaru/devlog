@@ -27,7 +27,7 @@ if ([string]::IsNullOrWhiteSpace($entry)) {
 
 $today  = Get-Date -Format 'yyyy-MM-dd'
 $logPath = Join-Path $repo 'LOG.md'
-$lines  = Get-Content $logPath
+$lines  = Get-Content $logPath -Encoding UTF8
 
 $marker = '<!-- ship.ps1 inserts new entries directly below this line -->'
 $markerIdx = ($lines | Select-String -SimpleMatch $marker | Select-Object -First 1).LineNumber - 1
@@ -67,13 +67,13 @@ Set-Content -Path $logPath -Value $lines -Encoding utf8
 
 git add LOG.md | Out-Null
 git commit -m "log: $entry" | Out-Null
-Write-Host "Logged ✓  $entry" -ForegroundColor Green
+Write-Host "Logged OK:  $entry" -ForegroundColor Green
 
 # Push only if a remote is configured; otherwise just commit locally.
 $hasRemote = (git remote) -contains 'origin'
 if ($hasRemote) {
     git push -q
-    Write-Host "Pushed to GitHub ⚡ — that's a real green square." -ForegroundColor Green
+    Write-Host "Pushed to GitHub - that's a real green square." -ForegroundColor Green
 } else {
-    Write-Host "(No 'origin' remote yet — committed locally. Add a remote to push.)" -ForegroundColor DarkGray
+    Write-Host "(No 'origin' remote yet - committed locally. Add a remote to push.)" -ForegroundColor DarkGray
 }

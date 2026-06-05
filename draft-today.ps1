@@ -37,6 +37,6 @@ Write-Host ""
 if (-not $found) {
     Write-Host "No commits yet today. If you did real work, go commit it — then log the highlight." -ForegroundColor DarkGray
 } else {
-    Write-Host "^ Skim that, then run:  .\ship.ps1 ""<the one-line highlight>""" -ForegroundColor Green
+    Write-Host "  ^ Skim that, then run:  .\ship.ps1 'the one-line highlight'" -ForegroundColor Green
 }
 Write-Host ""
